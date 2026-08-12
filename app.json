@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "catlines-native",
+    "name": "Stray Cats Lines",
     "slug": "catlines-native",
-    "version": "1.0.0",
+    "version": "1.0.19",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -13,18 +13,35 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
+      "buildNumber": "20",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.valeryazartsov.catlinesnative",
+      "versionCode": 26,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#f7efe7"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a1169326-dbdd-4c86-811f-00a2d172d680"
+      },
+      "buildDate": "2026-04-18 01:10"
     }
   }
 }
