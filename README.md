@@ -68,3 +68,7 @@ To upload the pack into Telegram:
 - a dedicated level-select and progression layer
 - richer match effects, haptics, and sound feedback
 - hand-drawn or skeletal animation assets instead of fully procedural art
+
+## Changelog
+
+Project-level updates are tracked in [CHANGELOG.md](CHANGELOG.md).
