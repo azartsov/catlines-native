@@ -2,7 +2,7 @@
   "expo": {
     "name": "Stray Cats Lines",
     "slug": "catlines-native",
-    "version": "1.0.19",
+    "version": "1.19",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -18,7 +18,7 @@
     },
     "android": {
       "package": "com.valeryazartsov.catlinesnative",
-      "versionCode": 26,
+      "versionCode": 28,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#f7efe7"

@@ -283,9 +283,6 @@ type CatLinesGameScreenProps = {
   onPlayMatchSound: () => void;
   onPlayFallSound: () => void;
   onPlayHeavyFallSound: () => void;
-  appVersion: string;
-  buildNumber: string;
-  buildDate: string;
   audioMuted: boolean;
   onToggleAudio: () => void;
   onExitGame: () => void;
@@ -342,7 +339,7 @@ function isValidSavedGame(value: unknown): value is GameSnapshot {
   );
 }
 
-export function CatLinesGameScreen({ onPlayMatchSound, onPlayFallSound, onPlayHeavyFallSound, appVersion, buildNumber, buildDate, audioMuted, onToggleAudio, onExitGame }: CatLinesGameScreenProps) {
+export function CatLinesGameScreen({ onPlayMatchSound, onPlayFallSound, onPlayHeavyFallSound, audioMuted, onToggleAudio, onExitGame }: CatLinesGameScreenProps) {
   const initialState = createGameSnapshot(1, 0, "hard");
   const [game, setGame] = useState<GameSnapshot>(initialState.snapshot);
   const [hasHydrated, setHasHydrated] = useState(false);
@@ -2282,7 +2279,7 @@ export function CatLinesGameScreen({ onPlayMatchSound, onPlayFallSound, onPlayHe
           </View>
         ) : null}
 
-        <HelpOverlay visible={helpVisible} onClose={() => setHelpVisible(false)} appVersion={appVersion} buildNumber={buildNumber} buildDate={buildDate} />
+        <HelpOverlay visible={helpVisible} onClose={() => setHelpVisible(false)} />
       </SafeAreaView>
     </LinearGradient>
   );

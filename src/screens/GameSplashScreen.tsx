@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Path, SvgXml } from "react-native-svg";
 
+import { GAME_CREDIT } from "../gameCredit";
 import { getCatSpriteXml } from "../assets/cat-sprites";
 
 type GameSplashScreenProps = {
@@ -146,6 +147,7 @@ export function GameSplashScreen({ onStart, audioMuted, onToggleAudio, onOpenHel
         >
           <Text style={styles.exitButtonText}>Выйти</Text>
         </Pressable>
+        <Text style={styles.credit}>{GAME_CREDIT}</Text>
       </View>
     </Pressable>
   );
@@ -306,6 +308,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "rgba(255, 160, 160, 0.28)",
   },
+  credit: { marginTop: 16, color: "#ebd6c7", fontSize: 12, textAlign: "center" },
   exitButtonText: {
     color: "#ffcfcf",
     fontWeight: "700",

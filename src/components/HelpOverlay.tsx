@@ -4,14 +4,12 @@ import { SvgXml } from "react-native-svg";
 
 import { getCatSpriteXml } from "../assets/cat-sprites";
 import { BoxCatArt, FrozenCatArt, SleepingDogArt, YarnBallArt } from "./SpecialTileArt";
+import { GAME_CREDIT } from "../gameCredit";
 import { CAT_BREEDS } from "../game/breeds";
 
 type HelpOverlayProps = {
   visible: boolean;
   onClose: () => void;
-  appVersion: string;
-  buildNumber: string;
-  buildDate: string;
 };
 
 const BREED_HINTS: Record<string, string> = {
@@ -62,12 +60,10 @@ const MECHANICS = [
   },
 ];
 
-export function HelpOverlay({ visible, onClose, appVersion, buildNumber, buildDate }: HelpOverlayProps) {
+export function HelpOverlay({ visible, onClose }: HelpOverlayProps) {
   if (!visible) {
     return null;
   }
-
-  const buildDateOnly = buildDate.split(" ")[0] ?? buildDate;
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -77,7 +73,7 @@ export function HelpOverlay({ visible, onClose, appVersion, buildNumber, buildDa
           <View style={styles.header}>
             <View>
               <Text style={styles.title}>Помощь</Text>
-              <Text style={styles.version}>Версия {appVersion} • сборка {buildDateOnly}</Text>
+              <Text style={styles.version}>{GAME_CREDIT}</Text>
             </View>
             <Pressable onPress={onClose} style={styles.closeButton}>
               <Text style={styles.closeText}>Закрыть</Text>

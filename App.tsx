@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setAudioModeAsync, useAudioPlayer } from "expo-audio";
-import Constants from "expo-constants";
 import { BackHandler } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -11,17 +10,6 @@ import { HelpOverlay } from "./src/components/HelpOverlay";
 import { GAME_SAVE_KEY, hasContinueableSave } from "./src/game/save";
 import { CatLinesGameScreen } from "./src/screens/CatLinesGameScreen";
 import { GameSplashScreen } from "./src/screens/GameSplashScreen";
-
-const APP_CONFIG = Constants.expoConfig as {
-  version?: string;
-  extra?: {
-    buildDate?: string;
-    buildLabel?: string;
-  };
-} | null;
-const APP_VERSION = APP_CONFIG?.version ?? "1.0.0";
-const APP_BUILD_DATE = APP_CONFIG?.extra?.buildDate ?? "unknown";
-const APP_BUILD_LABEL = Constants.nativeBuildVersion ?? APP_CONFIG?.extra?.buildLabel ?? "local";
 
 export default function App() {
   const [started, setStarted] = useState(false);
@@ -167,7 +155,7 @@ export default function App() {
           onExit={() => BackHandler.exitApp()}
           hasSavedProgress={hasSavedProgress}
         />
-        <HelpOverlay visible={splashHelpVisible} onClose={() => setSplashHelpVisible(false)} appVersion={APP_VERSION} buildNumber={APP_BUILD_LABEL} buildDate={APP_BUILD_DATE} />
+        <HelpOverlay visible={splashHelpVisible} onClose={() => setSplashHelpVisible(false)} />
       </SafeAreaProvider>
     );
   }
@@ -178,9 +166,6 @@ export default function App() {
         onPlayMatchSound={() => void playMatchSound()}
         onPlayFallSound={() => void playFallSound()}
         onPlayHeavyFallSound={() => void playHeavyFallSound()}
-        appVersion={APP_VERSION}
-          buildNumber={APP_BUILD_LABEL}
-        buildDate={APP_BUILD_DATE}
         audioMuted={audioMuted}
         onToggleAudio={() => setAudioMuted((current) => !current)}
         onExitGame={() => void handleExitGame()}
